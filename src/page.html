@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>floop drop · airdrops for any Algorand token</title>
+<meta name="description" content="Free airdrop tool for Algorand: find the holders of any token, filter them, send them tokens. Wallets without opt-in get the tokens in their asset inbox. You sign everything yourself.">
+<meta property="og:title" content="floop drop · airdrops for any Algorand token">
+<meta property="og:description" content="Snapshot the holders of any Algorand token, filter, send. Wallets without opt-in are covered by the asset inbox. Free community tool by $FLOOP.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/brand/favicon.png">
+<style>
+@font-face{font-family:Fredoka;src:url(/brand/fonts/Fredoka-600.ttf) format("truetype");font-weight:600;font-display:swap}
+:root{--ink:#070A1F;--deep:#141866;--glow:#2A2FA6;--rim:#7C84FF;--white:#F6F8FF;--mint:#3CF2A3;--mute:#9CA2E8;--line:rgba(124,132,255,.18);--card:rgba(20,24,102,.45);--warn:#FFC46B;--red:#FF8FA3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#2A2FA6 0%,#141866 40%,#070A1F 85%) fixed,var(--ink);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--white)}
+.wrap{max-width:1020px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+header img{width:44px;height:44px}
+h1,h2,h3,.fred{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.2px}
+h1{font-size:28px;margin:0;line-height:1}
+h2{font-size:20px;margin:0 0 10px}
+h3{font-size:16px;margin:16px 0 6px}
+.tag{color:var(--mute);font-size:13.5px}
+nav{margin-left:auto;display:flex;gap:14px;font-size:14px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none}nav a:hover,nav a.on{color:var(--white)}
+.pill{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:none;cursor:pointer;font-family:inherit}
+.pill.test{color:var(--warn);border-color:rgba(255,196,107,.5)}
+.lead{font-size:17px;margin:22px 0 4px;max-width:720px}
+.lead b{color:var(--mint);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.panel.off{opacity:.55}
+.step{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--white);color:var(--ink);align-items:center;justify-content:center;font:600 14px Fredoka,sans-serif;margin-right:8px;vertical-align:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
+input[type=text],input[type=search],textarea,select{width:100%;background:rgba(7,10,31,.55);border:1px solid var(--line);color:var(--white);border-radius:12px;padding:9px 12px;font:15px Inter,system-ui,sans-serif}
+textarea{min-height:90px;font:13px ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--rim);outline-offset:1px}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--white);border-radius:999px;padding:8px 15px;font:600 14px Fredoka,Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--rim)}
+.btn.main{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.btn.white{background:var(--white);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 13px;font:600 14px Fredoka,Inter,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--white);color:var(--ink);border-color:var(--white)}
+.chk{color:var(--white);font-size:13.5px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;margin:3px 12px 3px 0}
+.chk small{color:var(--mute)}
+.mute{color:var(--mute)}.small{font-size:13px}.mint{color:var(--mint)}.warn{color:var(--warn)}.red{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(7,10,31,.35)}
+.kpi b{display:block;font:600 20px Fredoka,sans-serif}
+.kpi span{color:var(--mute);font-size:12.5px}
+.facts{list-style:none;padding:0;margin:6px 0}
+.facts li{margin:5px 0;display:flex;gap:8px;font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--mute);font-size:12px;text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.l,td.l{text-align:left}
+td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+td.addr{font:13px ui-monospace,Menlo,Consolas,monospace}
+td.addr a{text-decoration:none}
+.chip{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);vertical-align:middle;margin-left:4px}
+.chip.warn{border-color:rgba(255,196,107,.5);color:var(--warn)}
+.chip.ok{border-color:rgba(60,242,163,.35);color:var(--mint)}
+.note{border-left:3px solid var(--rim);padding:6px 12px;margin:10px 0;color:var(--mute);font-size:13.5px;background:rgba(124,132,255,.06);border-radius:0 10px 10px 0}
+.note.warn{border-color:var(--warn);color:var(--warn);background:rgba(255,196,107,.07)}
+.note.bad{border-color:var(--red);color:var(--red);background:rgba(255,143,163,.07)}
+.note.ok{border-color:var(--mint);color:var(--mint);background:rgba(60,242,163,.06)}
+.bar{height:10px;border-radius:999px;background:rgba(7,10,31,.6);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.log{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);max-height:180px;overflow:auto;white-space:pre-wrap;margin-top:8px}
+.cost td{border:0;padding:3px 8px 3px 0}.cost td:first-child{text-align:left;color:var(--mute)}.cost tr.sum td{border-top:1px solid var(--line);padding-top:7px;color:var(--white);font-weight:600}
+footer{margin-top:34px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+.hero{display:flex;gap:18px;align-items:center}
+.hero .fl{position:relative;width:120px;height:120px;flex:none}
+.hero .fl img{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:640px){.hero .fl{width:84px;height:84px}h1{font-size:24px}.lead{font-size:15.5px}td,th{padding:6px 5px}.hide-m{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/"><img src="/brand/favicon.png" alt=""><div><h1>floop drop</h1><div class="tag">Airdrops for any Algorand token</div></div></a>
+  <nav><a href="/" id="nav-home">Drop</a><a href="/claim" id="nav-claim">Claim</a><a href="/about" id="nav-about">How it works</a>
+    <a href="https://terminal.flooplabs.com" target="_blank" rel="noopener">terminal</a><a href="https://flooplabs.com" target="_blank" rel="noopener">by $FLOOP</a>
+    <button class="pill" id="net" title="Network">MainNet</button><button class="btn" id="wbtn">Connect wallet</button></nav>
+</header>
+<main id="app"><p class="mute">Loading…</p></main>
+<footer>
+  floop drop is a free, open source community tool by $FLOOP. It never holds your tokens and never asks for your keys: every transaction is built in your browser and signed in your own wallet.
+  Data comes straight from the Algorand chain and, for tokens on the qwoop.fun curve, from the public qwoop API. Sends to wallets without opt-in use the ARC-59 asset inbox router.
+  floop drop takes no fee. Network costs go to the Algorand network. It is <b>not affiliated with qwoop, Pera, Defly, Tinyman or any token</b>. Check every transaction before you sign it. Use at your own risk.
+  Meme token. No intrinsic value. Not financial advice. DYOR. <span id="ver"></span>
+</footer>
+</div>
+<script type="application/json" id="cfg">/*CONFIG*/{}</script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

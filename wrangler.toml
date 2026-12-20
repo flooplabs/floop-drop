@@ -1,0 +1,5 @@
+name = "floop-drop"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+# No bindings. Variables are set in the dashboard (see the top of src/server.js): PREVIEW_KEY (secret), LAUNCHED, SEND, TESTNET, BURN_*.

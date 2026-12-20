@@ -1,0 +1,22 @@
+{
+  "name": "floop-drop",
+  "version": "0.2.0",
+  "description": "Airdrops for any Algorand token (ARC-59 asset inbox). Non-custodial, no fee.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/test.mjs",
+    "dev": "node test/dev.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@blockshake/defly-connect": "^1.2.1",
+    "@perawallet/connect": "^1.10.2",
+    "algosdk": "^3.9.0",
+    "esbuild": "^0.28.2",
+    "lute-connect": "^2.0.1"
+  },
+  "private": true
+}
